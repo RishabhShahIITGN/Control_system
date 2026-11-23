@@ -267,7 +267,11 @@ $$C(s) = 4.50 \cdot \frac{s + 0.050}{s + 3.50}$$
 **Sketch:** [`sketches/Task8_Lead_Controller/Task8_Lead_Controller.ino`](sketches/Task8_Lead_Controller/Task8_Lead_Controller.ino)  
 **Marks:** 15
 
-This sketch implements the exact discrete Lead Compensator from Task 7 on Arduino hardware using the HC-SR04 ultrasonic sensor. See the sketch header for full documentation, wiring, and the serial tuning interface.
+This sketch implements the discrete Lead Compensator from Task 7 with practical hardware-tested enhancements (v3):
+- **Zone-Based Anti-Windup Integral Term ($K_i = 0.03$, window $\pm 6.0\text{ cm}$, clamped to $\pm 5.0^\circ$):** Eliminates steady-state offset caused by mechanical track static friction (stiction). Integrator only accumulates when within $\pm 6\text{ cm}$ of setpoint and resets to 0 when outside to prevent overshoot.
+- **Tilt Angle Clamping ($\pm 16.0^\circ$ around trim):** Prevents the beam from tilting too steeply and slamming the car into the ends.
+- **Baseline Lead Compensator Gain (`gainMultiplier = 1.0`):** Matches optimal Task 7 continuous design ($K_c = 4.50, P_m = 74.6^\circ$).
+- **Outlier-Aware Ultrasonic Filter:** Rejects single-pulse sensor reflection spikes while reliably following genuine car motion after 5 consecutive samples (0.1 s).
 
 ### Quick Start
 
@@ -275,7 +279,19 @@ This sketch implements the exact discrete Lead Compensator from Task 7 on Arduin
 2. Open `Task8_Lead_Controller.ino` in Arduino IDE. Compile and upload.
 3. Open Serial Monitor at **115200** baud.
 4. The servo will hold at trim ($107.6°$) for 3 seconds, then auto-enable control.
-5. Use the serial commands (`G`, `T`, `R`, `D`, `S`, `?`) to tune on-the-fly.
+5. Use the serial commands (`G`, `I`, `M`, `Z`, `T`, `R`, `D`, `S`, `?`) to tune on-the-fly.
+
+| Command | Example | Function | Default |
+| :---: | :--- | :--- | :---: |
+| `G` | `G1.0` | Set lead gain multiplier | `1.0` |
+| `I` | `I0.03`| Set anti-windup integral gain | `0.03` |
+| `M` | `M16.0`| Set max tilt clamp angle (±deg around trim) | `±16.0°` |
+| `Z` | `Z6.0` | Set integral zone window (±cm around setpoint) | `±6.0 cm` |
+| `T` | `T107.6` | Adjust servo neutral trim angle (deg) | `107.6°` |
+| `R` | `R35.0`| Change target setpoint distance (cm) | `35.0 cm` |
+| `D` | `D` | Flip servo direction (+1 ↔ −1) | `+1` |
+| `S` | `S` | Toggle control ON / OFF (safe pause at trim) | `Auto-on` |
+| `?` | `?` | Print current controller settings & telemetry | — |
 
 ---
 
