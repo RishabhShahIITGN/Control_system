@@ -35,6 +35,7 @@ Control_system/
 │       └── Task8_Lead_Controller.ino
 ├── docs/
 │   ├── Controls_Report.pdf
+│   ├── Controls_Report_Part2.pdf
 │   └── ES 245 Course Project Part 2.pdf
 ├── LICENSE
 └── README.md
@@ -369,5 +370,8 @@ The `P_controller/`, `PD_controller/`, and `PID_controller/` folders contain the
 
 | File | Description |
 | :--- | :--- |
-| `docs/Controls_Report.pdf` | Part-1 project report |
+| [`docs/Controls_Report.pdf`](docs/Controls_Report.pdf) | Part-1 project report |
+| [`docs/Controls_Report_Part2.pdf`](docs/Controls_Report_Part2.pdf) | Part-2 final project report (Tasks 5–8) |
 | `docs/ES 245 Course Project Part 2.pdf` | Part-2 task sheet and requirements |
+
+**Final Demo Video:** [https://youtu.be/fPJmcLcYb88](https://youtu.be/fPJmcLcYb88)
